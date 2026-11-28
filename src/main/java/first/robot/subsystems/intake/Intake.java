@@ -103,7 +103,9 @@ public class Intake extends SubsystemBase {
 
     public void setSetpoint(double multiplier) {
         mode = Mode.CLOSED_LOOP;
-        inputs.setpoint = RadiansPerSecond.of(Math.clamp(multiplier * IntakeConstants.kMaxVelocity.in(RadiansPerSecond), -IntakeConstants.kMaxVelocity.in(RadiansPerSecond), IntakeConstants.kMaxVelocity.in(RadiansPerSecond)));
+        inputs.setpoint = RadiansPerSecond.of(Math.clamp(multiplier * IntakeConstants.kMaxVelocity.in(RadiansPerSecond), 
+                                                        -IntakeConstants.kMaxVelocity.in(RadiansPerSecond), 
+                                                        IntakeConstants.kMaxVelocity.in(RadiansPerSecond)));
     }
 
     public void setSetpoint(AngularVelocity omega) {

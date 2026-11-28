@@ -12,8 +12,11 @@ import org.wpilib.units.measure.*;
 import first.robot.Constants.IntakeConstants;
 import first.robot.util.misc.VirtualPD;
 
-public class IntakeIOSim implements IntakeIO{
-    private final LinearSystem<N1, N1, N1> system = Models.flywheelFromPhysicalConstants(DCMotor.getNEO(1), IntakeConstants.kMOI.in(KilogramSquareMeters), IntakeConstants.gearing);
+public class IntakeIOSim implements IntakeIO {
+    private final LinearSystem<N1, N1, N1> system = Models.flywheelFromPhysicalConstants(DCMotor.getNEO(1), 
+                                                                                        IntakeConstants.kMOI.in(KilogramSquareMeters), 
+                                                                                        IntakeConstants.gearing);
+
     private final FlywheelSim sim = new FlywheelSim(system, DCMotor.getNEO(1), 1.0);
     private Angle angle = Radians.of(0);
     private Voltage appliedVolts = Volts.of(0);
