@@ -73,6 +73,7 @@ public final class Constants {
         public static final VisionCameraConfig LIMELIGHT = new VisionCameraConfig()
             .withCameraModel(CameraModel.LIMELIGHT_4)
             .withPipelineIndex(9)
+            .withPoseEstimationMode(PoseEstimationMode.HEADING_ASSISTED)
             .withTelemetry(new VisionTelemetryConfig()
                 .withVerbosity(TelemetryVerbosity.LOW)
                 .withNetworkTables(true)
