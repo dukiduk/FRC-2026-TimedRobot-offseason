@@ -24,6 +24,7 @@ import org.littletonrobotics.junction.Logger;
 
 import first.robot.generated.TunerConstants;
 import first.robot.util.FieldUtil;
+import yall.PoseEstimationMode;
 import yall.VisionCameraConfig;
 import yall.filter.VisionPoseFilter;
 import yall.sim.CameraModel;
