@@ -18,13 +18,17 @@ import org.wpilib.units.measure.LinearVelocity;
 import org.wpilib.units.measure.MomentOfInertia;
 import org.wpilib.units.measure.Time;
 import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchState;
 import org.wpilib.framework.RobotBase;
 
 import org.littletonrobotics.junction.Logger;
 
 import first.robot.generated.TunerConstants;
 import first.robot.util.FieldUtil;
+import yall.VisionCameraConfig;
+import yall.filter.VisionPoseFilter;
+import yall.sim.CameraModel;
+import yall.telemetry.TelemetryVerbosity;
+import yall.telemetry.VisionTelemetryConfig;
 
 // The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean constants.
 // This class should not be used for any other purpose. All constants should be declared globally (i.e. public static).
@@ -64,30 +68,36 @@ public final class Constants {
 
     // *Vision constants
     public static class VisionConstants {
-        public static final double kHubAlignToleranceDeg = 1.0;
-        public static final double kNonvisibleTagWaitTime = 0.5;
-        public static final double kPoseValidationTime = 1.0;
+
+        //Default config for our limelights
+        public static final VisionCameraConfig LIMELIGHT = new VisionCameraConfig()
+            .withCameraModel(CameraModel.LIMELIGHT_4)
+            .withPipelineIndex(9)
+            .withTelemetry(new VisionTelemetryConfig()
+                .withVerbosity(TelemetryVerbosity.LOW)
+                .withNetworkTables(true)
+            )
+            .withPoseFilter(new VisionPoseFilter()
+                .withMaxAge(Seconds.of(0.5))
+                .withMaxAmbiguity(0.6)
+                .withFieldBounds(Centimeters.of(5))
+                .withMaxTilt(Degrees.of(15))
+                .withMaxTagDistance(Meters.of(4), Meters.of(6))
+                .withMaxYawRate(RotationsPerSecond.of(0.5))
+        );
 
         public static Transform3d kCameraPoseFront = new Transform3d(
             new Translation3d(0.25, -.072, 0.09),
             new Rotation3d(0, Math.toRadians(10), 0)
         );
-
-        public static double getDirectionFlipper() {
-            if (MatchState.getAlliance().isEmpty()) {
-                return 0;
-            }
-
-            return MatchState.getAlliance().get() == Alliance.RED ? 1 : -1;
-        }
     }
 
     public static class FieldConstants {
         public static final Pose2d kRedHub = new Pose2d(11.901424, 4.024, Rotation2d.fromDegrees(0));
         public static final Pose2d kBlueHub = new Pose2d(4.611, 4.024, Rotation2d.fromDegrees(0));
 
-    public static final double kFieldMaxX = 16.518;
-    public static final double kFieldMaxY = 8.043;
+        public static final double kFieldMaxX = 16.518;
+        public static final double kFieldMaxY = 8.043;
     }
 
     // *pivot motorIDs are 21 and 22
