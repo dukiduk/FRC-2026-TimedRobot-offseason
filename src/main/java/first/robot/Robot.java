@@ -39,6 +39,8 @@ public class Robot extends LoggedRobot {
     @Override
     public void robotPeriodic() {
         CommandScheduler.getInstance().run();
+
+        Logger.recordOutput("Drivetrain/Command", robotContainer.getDrivetrain().getCurrentCommand() != null ? robotContainer.getDrivetrain().getCurrentCommand().getName() : "None");
     }
 
     @Override 

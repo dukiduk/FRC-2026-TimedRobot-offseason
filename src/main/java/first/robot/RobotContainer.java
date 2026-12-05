@@ -35,7 +35,7 @@ public class RobotContainer {
         configureBindings();
     }
 
-    private void configureBindings() {
+    private void configureBindings() { 
         drivetrain.setDefaultCommand(
             drivetrain.joystickDrive(
                 () -> -driverController.getLeftY() * speedLimiter,
@@ -43,7 +43,7 @@ public class RobotContainer {
                 () -> -driverController.getRightX() * speedLimiter
             )
         );
-
+        System.out.println("Binded");
         driverController.leftTrigger().onTrue(
             new InstantCommand(
                 () -> intake.setSetpoint(0),

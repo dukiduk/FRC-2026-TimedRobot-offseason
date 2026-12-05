@@ -485,7 +485,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                     .withRotationalRate(turn));
                 }, 
             this
-        );
+        ).withName("Joystick Drive");
         
     }
 
