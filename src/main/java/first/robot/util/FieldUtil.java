@@ -28,7 +28,7 @@ public class FieldUtil {
 
     public static Rotation2d getZeroRotation() {
         if (isRedAlliance()) {
-        return Rotation2d.k180deg;
+        return Rotation2d.PI;
         } else {
         return Rotation2d.ZERO;
         }

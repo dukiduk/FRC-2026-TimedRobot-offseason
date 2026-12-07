@@ -92,6 +92,11 @@ public final class Constants {
             new Translation3d(0.25, -.072, 0.09),
             new Rotation3d(0, Math.toRadians(10), 0)
         );
+
+        public static Transform3d kCameraPoseBack = new Transform3d(
+            new Translation3d(0.25, -.072, 0.09),
+            new Rotation3d(0, Math.toRadians(10), Math.PI)
+        );
     }
 
     public static class FieldConstants {

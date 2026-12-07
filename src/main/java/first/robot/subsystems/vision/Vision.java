@@ -8,6 +8,7 @@ import java.util.Optional;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Transform3d;
+import org.wpilib.math.linalg.VecBuilder;
 import org.wpilib.math.util.MathUtil;
 import org.wpilib.units.measure.AngularVelocity;
 
@@ -81,7 +82,7 @@ public class Vision extends SubsystemBase{
             (pe) -> drivetrain.addVisionMeasurement(
                 pe.pose().toPose2d(), 
                 pe.timestampSeconds(),
-                pe.stdDevs()
+                VecBuilder.fill(0.9, 0.9, Double.MAX_VALUE)
             )
         );
     }

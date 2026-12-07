@@ -12,6 +12,8 @@ import org.wpilib.command2.Command;
 import org.wpilib.command2.CommandScheduler;
 import org.wpilib.driverstation.MatchState;
 import org.wpilib.framework.RobotBase;
+import org.wpilib.hardware.hal.AllianceStationID;
+import org.wpilib.simulation.DriverStationSim;
 
 import first.robot.Constants.ShooterConstants;
 import first.robot.util.Elastic;
@@ -52,7 +54,9 @@ public class Robot extends LoggedRobot {
     public void disabledInit() {}
 
     @Override
-    public void disabledPeriodic() {}
+    public void disabledPeriodic() {
+        DriverStationSim.setAllianceStationId(AllianceStationID.BLUE_2);
+    }
 
     @Override
     public void disabledExit() {}

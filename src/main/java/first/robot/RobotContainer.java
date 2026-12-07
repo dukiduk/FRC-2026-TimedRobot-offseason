@@ -9,6 +9,8 @@ import org.wpilib.command2.Commands;
 import org.wpilib.command2.InstantCommand;
 import org.wpilib.command2.button.CommandXboxController;
 
+import com.limelightvision.Limelight;
+
 import first.robot.Constants.*;
 import first.robot.generated.TunerConstants;
 
@@ -17,12 +19,15 @@ import first.robot.subsystems.intake.IntakeIOReal;
 import first.robot.subsystems.intake.IntakeIOSim;
 
 import first.robot.subsystems.swerve.CommandSwerveDrivetrain;
+import first.robot.subsystems.vision.Vision;
+import yall.cameras.LimelightWrapper;
 
 public class RobotContainer {
     private double speedLimiter = 0.7;
 
     private final CommandSwerveDrivetrain drivetrain;
     private final Intake intake;
+    private final Vision vision;
 
     private final CommandXboxController driverController = new CommandXboxController(0);
     @SuppressWarnings("unused")
@@ -31,6 +36,12 @@ public class RobotContainer {
 
     public RobotContainer() {
         drivetrain = TunerConstants.createDrivetrain();
+        vision = new Vision(
+            drivetrain, 
+            new LimelightWrapper(new Limelight("front thrusts"), VisionConstants.LIMELIGHT.withRobotToCamera(VisionConstants.kCameraPoseFront)),
+            new LimelightWrapper(new Limelight("back shots"), VisionConstants.LIMELIGHT.withRobotToCamera(VisionConstants.kCameraPoseBack))
+        );
+
         intake = new Intake(Constants.kMode == Mode.REAL ? new IntakeIOReal() : new IntakeIOSim());
         configureBindings();
     }
@@ -43,7 +54,7 @@ public class RobotContainer {
                 () -> -driverController.getRightX() * speedLimiter
             )
         );
-        System.out.println("Binded");
+
         driverController.leftTrigger().onTrue(
             new InstantCommand(
                 () -> intake.setSetpoint(0),
