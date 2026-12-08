@@ -17,6 +17,7 @@ import com.ctre.phoenix6.StatusSignal;
 import first.robot.Constants;
 import first.robot.Constants.VisionConstants;
 import first.robot.subsystems.swerve.CommandSwerveDrivetrain;
+import yall.PoseEstimationMode;
 import yall.VisionCamera;
 import yall.VisionSystem;
 import yall.results.VisionTarget;
@@ -42,10 +43,8 @@ public class Vision extends SubsystemBase{
 
         for (VisionCamera camera : cameras) {
             camera.getConfig().withPoseFilter(
-                VisionConstants.LIMELIGHT.getPoseFilter().withMaxDistanceFromPose(
-                    () -> drivetrain.getState().Pose, 
-                    Meters.of(1.5)
-                ));
+                VisionConstants.LIMELIGHT.getPoseFilter().withMaxDistanceFromPose(() -> drivetrain.getState().Pose, Meters.of(1.5))
+            ).withPoseEstimationMode(PoseEstimationMode.HEADING_ASSISTED);
         }
     }
 

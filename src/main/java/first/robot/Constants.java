@@ -49,8 +49,8 @@ public final class Constants {
     // *Drive constants
     public static class DriveConstants {
 
-        public static final double kMaxSpeed = TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
-        public static final double kMaxAngularRate = RotationsPerSecond.of(.75).in(RadiansPerSecond); // 3/4 of a rotation per second max angular velocity
+        public static final double kMaxSpeed = kMode == Mode.REAL ? TunerConstants.kSpeedAt12Volts.in(MetersPerSecond) : 100; // kSpeedAt12Volts desired top speed
+        public static final double kMaxAngularRate = kMode == Mode.REAL ? RotationsPerSecond.of(.75).in(RadiansPerSecond) : 100; // 3/4 of a rotation per second max angular velocity
 
         // !High ceiling, calculated from claude given robot config. May need to be tuned on real robot.
         public static final double kPathMaxLinearAcceleration = 5;
