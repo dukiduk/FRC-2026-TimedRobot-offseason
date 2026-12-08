@@ -14,6 +14,7 @@ import org.wpilib.units.measure.AngularVelocity;
 
 import com.ctre.phoenix6.StatusSignal;
 
+import first.robot.Constants;
 import first.robot.Constants.VisionConstants;
 import first.robot.subsystems.swerve.CommandSwerveDrivetrain;
 import yall.VisionCamera;
@@ -53,7 +54,7 @@ public class Vision extends SubsystemBase{
     public void periodic() {
         tags.clear();
 
-        system.setRobotOrientation(drivetrain.getRotation3d(), angVelSupplier.getValue());
+        system.setRobotOrientation(Constants.kMode == Constants.Mode.REAL ? drivetrain.getRotation3d().toRotation2d() : drivetrain.getRotation(), angVelSupplier.getValue());
         system.update();
 
         for (VisionCamera camera : system.getCameras()) {
@@ -77,14 +78,16 @@ public class Vision extends SubsystemBase{
                 }); 
             });
         }
-
-        system.forEachEstimatedPose(
-            (pe) -> drivetrain.addVisionMeasurement(
-                pe.pose().toPose2d(), 
-                pe.timestampSeconds(),
-                VecBuilder.fill(0.9, 0.9, Double.MAX_VALUE)
-            )
-        );
+        
+        if (Constants.kMode == Constants.Mode.REAL) {
+            system.forEachEstimatedPose(
+                (pe) -> drivetrain.addVisionMeasurement(
+                    pe.pose().toPose2d(), 
+                    pe.timestampSeconds(),
+                    VecBuilder.fill(0.9, 0.9, Double.MAX_VALUE)
+                )
+            );
+        }
     }
 
     @Override
@@ -180,6 +183,5 @@ public class Vision extends SubsystemBase{
 
     //Since we have multiple cameras, knowing just the camera to target wont give us the exact robot to target
     //because robot to camera will be unknown. TagResult lets us track what camera detected the target
-    // istg i hate git credentials
     public record TagResult(VisionTarget tag, VisionCamera sourceCamera) {}
 }
