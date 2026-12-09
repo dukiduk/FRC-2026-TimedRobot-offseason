@@ -76,15 +76,14 @@ public final class Constants {
             .withPipelineIndex(9)
             .withPoseEstimationMode(PoseEstimationMode.HEADING_ASSISTED)
             .withTelemetry(new VisionTelemetryConfig()
-                .withVerbosity(TelemetryVerbosity.LOW)
-                .withNetworkTables(true)
+                .withVerbosity(TelemetryVerbosity.MID)
             )
             .withPoseFilter(new VisionPoseFilter()
                 .withMaxAge(Seconds.of(0.5))
                 .withMaxAmbiguity(0.6)
                 .withFieldBounds(Centimeters.of(5))
                 .withMaxTilt(Degrees.of(15))
-                .withMaxTagDistance(Meters.of(4), Meters.of(6))
+                .withMaxTagDistance(Meters.of(4), Meters.of(10))
                 .withMaxYawRate(RotationsPerSecond.of(0.5))
         );
 
