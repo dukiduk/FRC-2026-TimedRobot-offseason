@@ -4,13 +4,20 @@
 
 package first.robot;
 
+import java.util.List;
+import java.util.Set;
+
+import org.littletonrobotics.junction.Logger;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
 import org.wpilib.command2.InstantCommand;
 import org.wpilib.command2.button.CommandXboxController;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
 
 import com.limelightvision.Limelight;
 
+import first.generated.FieldRegions;
 import first.robot.Constants.*;
 import first.robot.generated.TunerConstants;
 
@@ -20,6 +27,8 @@ import first.robot.subsystems.intake.IntakeIOSim;
 
 import first.robot.subsystems.swerve.CommandSwerveDrivetrain;
 import first.robot.subsystems.vision.Vision;
+import first.robot.util.RegionUtil;
+import first.robot.util.telepathy.Pathmaster;
 import yall.cameras.LimelightWrapper;
 
 public class RobotContainer {
@@ -27,7 +36,11 @@ public class RobotContainer {
 
     private final CommandSwerveDrivetrain drivetrain;
     private final Intake intake;
+    
+    @SuppressWarnings("unused")
     private final Vision vision;
+
+    private final Pathmaster monkeyDLuffy;
 
     private final CommandXboxController driverController = new CommandXboxController(0);
     @SuppressWarnings("unused")
@@ -43,6 +56,19 @@ public class RobotContainer {
         );
 
         intake = new Intake(Constants.kMode == Mode.REAL ? new IntakeIOReal() : new IntakeIOSim());
+        monkeyDLuffy = new Pathmaster(drivetrain, DriveConstants.kMaxSpeed, DriveConstants.kPathMaxLinearAcceleration, DriveConstants.kMaxAngularRate, DriveConstants.kPathMaxLinearAcceleration);
+        
+        // *Five shooting setpoints that form a semicircle around the hub
+        for (int i = 1; i <= ShooterConstants.kShootingSetpoints.length; i++) {
+            monkeyDLuffy.addWaypoint(i + ":Shooting", ShooterConstants.getShootingSetpoint(i));
+        }
+
+        // *Multi-Rotation Zones (trenches)
+        monkeyDLuffy.addMultiRotationZone("Trenches", RegionUtil.fromRegionBool("Trenches"), List.of(Rotation2d.PI, Rotation2d.ZERO), true);
+
+        FieldRegions.forEachOutline((name, points) -> Logger.recordOutput("Zones/" + name.substring(4), points));
+
+        
         configureBindings();
     }
 
@@ -68,6 +94,13 @@ public class RobotContainer {
                 intake
             )
         );
+        
+        driverController.b().onTrue(Commands.defer(() -> 
+            monkeyDLuffy.goToSelectedWaypoint(List.of(new Pose2d(8.27, 4.01, Rotation2d.ZERO)))
+            ,Set.of(drivetrain))
+        );
+
+        driverController.y().onTrue(new InstantCommand(() -> monkeyDLuffy.selectNextWaypoint()));
     }
 
     public Command getAutonomousCommand() {
@@ -76,5 +109,9 @@ public class RobotContainer {
 
     public CommandSwerveDrivetrain getDrivetrain() {
         return drivetrain;
+    }
+
+    public Pathmaster getPathmaster() {
+        return monkeyDLuffy;
     }
 }

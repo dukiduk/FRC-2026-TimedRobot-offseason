@@ -684,7 +684,7 @@ public class ShinPathfindingCommand extends Command {
    */
   public static Command warmupCommand() {
     return new ShinPathfindingCommand(
-            new Pose2d(3.0, 3.0, Rotation2d.k180deg),
+            new Pose2d(3.0, 3.0, Rotation2d.PI),
             new PathConstraints(4, 3, 4, 4),
             () -> new Pose2d(1.5, 4, Rotation2d.ZERO),
             ChassisVelocities::new,

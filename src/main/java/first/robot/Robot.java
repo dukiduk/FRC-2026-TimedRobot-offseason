@@ -18,6 +18,9 @@ import org.wpilib.simulation.DriverStationSim;
 import first.robot.Constants.ShooterConstants;
 import first.robot.util.Elastic;
 import first.robot.util.FieldUtil;
+import first.robot.util.telepathy.Pathmaster;
+import first.robot.util.telepathy.zoro.RoronoaZoroAK;
+import first.robot.util.telepathy.zoro.ShinPathfinding;
 
 public class Robot extends LoggedRobot {
     private Command autonomousCommand;
@@ -25,7 +28,9 @@ public class Robot extends LoggedRobot {
     private final RobotContainer robotContainer;
 
     public Robot() {
-        Logger.recordMetadata("Project Name", "Nixon"); 
+        Logger.recordMetadata("Project Name", "Nixon");
+        
+        ShinPathfinding.setPathfinder(new RoronoaZoroAK());
 
         robotContainer = new RobotContainer();
         if (RobotBase.isReal()) {
@@ -36,6 +41,8 @@ public class Robot extends LoggedRobot {
         }
 
         Logger.start();
+
+        Pathmaster.startWarmupCommand();
     }
     
     @Override

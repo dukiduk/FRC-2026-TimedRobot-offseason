@@ -446,6 +446,16 @@ public class Pathmaster {
         return warmup && GoingMerry.isConfigured() && GoingMerry.isPathfindingConfigured();
     }
 
+    @AutoLogOutput(key = "Pathmaster/Configured")
+    public boolean gmConfigured() {
+        return GoingMerry.isConfigured();
+    }
+
+    @AutoLogOutput(key = "Pathmaster/PathfindingConfigured")
+    public boolean pfConfigured() {
+        return GoingMerry.isPathfindingConfigured();
+    }
+
 }
 
 
