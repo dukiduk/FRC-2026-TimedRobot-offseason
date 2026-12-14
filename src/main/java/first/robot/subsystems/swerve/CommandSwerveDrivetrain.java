@@ -34,8 +34,9 @@ import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
 import org.wpilib.command2.Subsystem;
 import org.wpilib.command2.sysid.SysIdRoutine;
+
+import first.generated.TunerConstants.TunerSwerveDrivetrain;
 import first.robot.Constants.DriveConstants;
-import first.robot.generated.TunerConstants.TunerSwerveDrivetrain;
 import first.robot.util.Elastic;
 import first.robot.util.misc.VirtualPD;
 import first.robot.util.telepathy.builders.GoingMerry;

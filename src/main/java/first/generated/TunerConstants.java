@@ -1,4 +1,4 @@
-package first.robot.generated;
+package first.generated;
 
 import static org.wpilib.units.Units.*;
 

@@ -7,7 +7,6 @@ package first.robot;
 import java.util.List;
 import java.util.Set;
 
-import org.littletonrobotics.junction.Logger;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
 import org.wpilib.command2.InstantCommand;
@@ -18,9 +17,8 @@ import org.wpilib.math.geometry.Rotation2d;
 import com.limelightvision.Limelight;
 
 import first.generated.FieldRegions;
+import first.generated.TunerConstants;
 import first.robot.Constants.*;
-import first.robot.generated.TunerConstants;
-
 import first.robot.subsystems.intake.Intake;
 import first.robot.subsystems.intake.IntakeIOReal;
 import first.robot.subsystems.intake.IntakeIOSim;
@@ -66,7 +64,7 @@ public class RobotContainer {
         // *Multi-Rotation Zones (trenches)
         monkeyDLuffy.addMultiRotationZone("Trenches", RegionUtil.fromRegionBool("Trenches"), List.of(Rotation2d.PI, Rotation2d.ZERO), true);
 
-        FieldRegions.forEachOutline((name, points) -> Logger.recordOutput("Zones/" + name.substring(4), points));
+        FieldRegions.publishToNetworkTables();
 
         
         configureBindings();
